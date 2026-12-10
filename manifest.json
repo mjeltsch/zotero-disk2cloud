@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Google Drive Attachment Uploader",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Uploads attachment files of selected items to a Google Drive folder, shares them publicly, replaces them with web links and moves the originals to the Zotero trash.",
   "author": "You",
   "applications": {

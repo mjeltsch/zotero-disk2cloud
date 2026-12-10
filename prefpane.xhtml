@@ -1,4 +1,4 @@
-<vbox id="gdrive-upload-prefpane" onload="GDriveUploadPrefs.init()">
+<vbox id="gdrive-upload-prefpane">
 	<groupbox>
 		<label><html:h2>Google account</html:h2></label>
 		<html:p style="margin-top:0">
@@ -19,12 +19,10 @@
 			label="Full Drive access (only needed to upload into an existing folder given by ID/URL; requires signing in again)"
 			preference="extensions.gdrive-upload.fullDriveScope"/>
 		<hbox align="center">
-			<button id="gdrive-upload-signin" label="Sign in with Google…"
-				oncommand="GDriveUploadPrefs.signIn()"/>
-			<button id="gdrive-upload-signout" label="Sign out"
-				oncommand="GDriveUploadPrefs.signOut()"/>
+			<button id="gdrive-upload-signin" label="Sign in with Google…"/>
+			<button id="gdrive-upload-signout" label="Sign out"/>
 		</hbox>
-		<label id="gdrive-upload-status" value=""/>
+		<html:div id="gdrive-upload-status" style="margin:0.5em 0;white-space:pre-wrap;user-select:text"></html:div>
 		<label id="gdrive-upload-redirect" value="" style="opacity:0.7"/>
 	</groupbox>
 
@@ -53,6 +51,14 @@
 				placeholder="(optional, e.g. gdrive)"
 				preference="extensions.gdrive-upload.tag"/>
 		</hbox>
+		<label><html:h3 style="margin-bottom:0">File types to upload</html:h3></label>
+		<hbox style="flex-wrap:wrap">
+			<checkbox label="PDF files" preference="extensions.gdrive-upload.typePDF"/>
+			<checkbox label="Video files (mp4, mkv, mov, avi, webm…)" preference="extensions.gdrive-upload.typeVideo"/>
+			<checkbox label="Image files (jpg, png, gif, tiff, svg…)" preference="extensions.gdrive-upload.typeImage"/>
+			<checkbox label="MS Word files (doc, docx…)" preference="extensions.gdrive-upload.typeWord"/>
+		</hbox>
+		<html:p style="margin-top:0;opacity:0.7">Attachments of other types are left untouched.</html:p>
 		<checkbox label="Move original attachments to the Zotero trash after upload"
 			preference="extensions.gdrive-upload.trashOriginal"/>
 		<checkbox label="Also upload linked files (the file on disk is kept; only the Zotero attachment is trashed)"

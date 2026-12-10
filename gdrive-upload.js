@@ -154,7 +154,58 @@ GDriveUpload = {
 	// Main action
 	// ------------------------------------------------------------------
 
+	FILE_TYPES: {
+		PDF: {
+			label: "PDF",
+			mimes: ["application/pdf", "application/x-pdf"],
+			mimePrefixes: [],
+			exts: ["pdf"],
+		},
+		Video: {
+			label: "video",
+			mimes: ["application/x-matroska", "application/vnd.rn-realmedia"],
+			mimePrefixes: ["video/"],
+			exts: ["mp4", "m4v", "mkv", "webm", "mov", "avi", "wmv", "flv", "mpg", "mpeg",
+				"3gp", "3g2", "ogv", "ts", "mts", "m2ts", "vob", "rm", "rmvb", "asf"],
+		},
+		Image: {
+			label: "image",
+			mimes: [],
+			mimePrefixes: ["image/"],
+			exts: ["jpg", "jpeg", "png", "gif", "bmp", "tif", "tiff", "webp", "svg", "heic", "heif",
+				"avif", "ico", "jxl", "raw", "cr2", "nef", "arw", "dng"],
+		},
+		Word: {
+			label: "Word",
+			mimes: [
+				"application/msword",
+				"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+				"application/vnd.openxmlformats-officedocument.wordprocessingml.template",
+				"application/vnd.ms-word.document.macroenabled.12",
+				"application/vnd.ms-word.template.macroenabled.12",
+			],
+			mimePrefixes: [],
+			exts: ["doc", "docx", "docm", "dot", "dotx", "dotm"],
+		},
+	},
+
+	enabledFileTypes() {
+		return Object.keys(this.FILE_TYPES).filter(k => this.getPref("type" + k));
+	},
+
+	matchesEnabledType(att, enabled) {
+		const mime = (att.attachmentContentType || "").toLowerCase();
+		const name = (att.attachmentFilename || "").toLowerCase();
+		const ext = name.includes(".") ? name.split(".").pop() : "";
+		return enabled.some((k) => {
+			const t = this.FILE_TYPES[k];
+			return (mime && (t.mimes.includes(mime) || t.mimePrefixes.some(p => mime.startsWith(p))))
+				|| (ext && t.exts.includes(ext));
+		});
+	},
+
 	collectAttachments(items) {
+		const enabledTypes = this.enabledFileTypes();
 		const includeLinked = !!this.getPref("includeLinkedFiles");
 		const modes = [
 			Zotero.Attachments.LINK_MODE_IMPORTED_FILE,
@@ -168,6 +219,7 @@ GDriveUpload = {
 			if (!att || seen.has(att.id) || att.deleted) return;
 			if (!att.isAttachment() || !modes.includes(att.attachmentLinkMode)) return;
 			if (!att.library?.editable) return;
+			if (!this.matchesEnabledType(att, enabledTypes)) return;
 			seen.add(att.id);
 			result.push(att);
 		};
@@ -193,9 +245,16 @@ GDriveUpload = {
 			items = Zotero.getActiveZoteroPane()?.getSelectedItems() || [];
 		}
 
+		const enabledTypes = this.enabledFileTypes();
+		if (!enabledTypes.length) {
+			this._alert("No file types are enabled. Tick PDF, video, image and/or Word files in "
+				+ "Zotero Settings → Google Drive Upload.");
+			return;
+		}
 		const attachments = this.collectAttachments(items);
 		if (!attachments.length) {
-			this._alert("The selected items have no stored attachment files to upload.");
+			const labels = enabledTypes.map(k => this.FILE_TYPES[k].label).join(", ");
+			this._alert(`The selected items have no attachment files of the enabled types (${labels}).`);
 			return;
 		}
 
@@ -604,7 +663,19 @@ GDriveUpload = {
 			prompt: "consent",
 			state,
 		});
-		Zotero.launchURL(authURL);
+		this.log("Auth URL: " + authURL);
+		try {
+			Zotero.Utilities.Internal.copyTextToClipboard(authURL);
+		}
+		catch (e) {
+			this.log("Could not copy auth URL to clipboard: " + e);
+		}
+		try {
+			Zotero.launchURL(authURL);
+		}
+		catch (e) {
+			this.log("launchURL failed: " + e);
+		}
 
 		const code = await codePromise;
 		const tok = await this.apiJSON("POST", "https://oauth2.googleapis.com/token", {

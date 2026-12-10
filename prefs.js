@@ -10,3 +10,7 @@ pref("extensions.gdrive-upload.includeLinkedFiles", false);
 pref("extensions.gdrive-upload.trashOriginal", true);
 pref("extensions.gdrive-upload.confirm", true);
 pref("extensions.gdrive-upload.tag", "");
+pref("extensions.gdrive-upload.typePDF", true);
+pref("extensions.gdrive-upload.typeVideo", true);
+pref("extensions.gdrive-upload.typeWord", true);
+pref("extensions.gdrive-upload.typeImage", true);
