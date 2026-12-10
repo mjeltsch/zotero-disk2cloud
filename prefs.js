@@ -1,0 +1,12 @@
+pref("extensions.gdrive-upload.clientID", "");
+pref("extensions.gdrive-upload.clientSecret", "");
+pref("extensions.gdrive-upload.refreshToken", "");
+pref("extensions.gdrive-upload.account", "");
+pref("extensions.gdrive-upload.folder", "Zotero Attachments");
+pref("extensions.gdrive-upload.folderCache", "{}");
+pref("extensions.gdrive-upload.fullDriveScope", false);
+pref("extensions.gdrive-upload.linkType", "view");
+pref("extensions.gdrive-upload.includeLinkedFiles", false);
+pref("extensions.gdrive-upload.trashOriginal", true);
+pref("extensions.gdrive-upload.confirm", true);
+pref("extensions.gdrive-upload.tag", "");
