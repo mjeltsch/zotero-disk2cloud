@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "gdrive-upload@local.plugin": {
+      "updates": [
+        {
+          "version": "1.2.1",
+          "update_link": "https://raw.githubusercontent.com/mjeltsch/zotero-disk2cloud/main/zotero-disk2cloud-1.2.1.xpi",
+          "update_hash": "sha256:c1d3924d4d417d413e64f128dd2ca6b68bab1ffcadaaf816bd82ba0ab1f25a59",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "8.0",
+              "strict_max_version": "10.0.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
