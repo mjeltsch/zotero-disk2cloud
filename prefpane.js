@@ -43,6 +43,7 @@
 	}
 
 	let tries = 0;
+	let bound = false;
 	function attach() {
 		const btn = $("gdrive-upload-signin");
 		if (!btn) {
@@ -50,8 +51,8 @@
 			if (tries++ < 100) later(attach, 100);
 			return;
 		}
-		if (btn.dataset.gduBound) return;
-		btn.dataset.gduBound = "1";
+		if (bound) return;
+		bound = true;
 		btn.addEventListener("command", signIn);
 		$("gdrive-upload-signout").addEventListener("command", signOut);
 		const r = $("gdrive-upload-redirect");

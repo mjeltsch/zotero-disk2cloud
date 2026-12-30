@@ -14,7 +14,7 @@ Select items in Zotero, right-click and choose
 
 If any step fails for a file, that original is left untouched.
 
-Compatible with Zotero 8, 9 and 10. Tested on Zotero 10 on Linux.
+Compatible with Zotero 8, 9, 10 and 11.
 
 ## Features
 

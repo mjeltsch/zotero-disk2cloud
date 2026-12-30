@@ -4,7 +4,20 @@ var GDriveUpload;
 function install() {}
 
 async function startup({ id, version, rootURI }) {
-	Services.scriptloader.loadSubScript(rootURI + "gdrive-upload.js");
+	// Zotero 11 (Firefox 153) refuses jar:/file: subscript URLs unless
+	// allowUnsafeURL is passed; older versions simply ignore the option.
+	const url = rootURI + "gdrive-upload.js";
+	try {
+		Services.scriptloader.loadSubScriptWithOptions(url, {
+			target: globalThis,
+			allowUnsafeURL: true,
+			ignoreCache: true,
+		});
+	}
+	catch (e) {
+		Zotero.logError(e);
+		Services.scriptloader.loadSubScript(url, globalThis);
+	}
 	GDriveUpload.init({ id, version, rootURI });
 	Zotero.GDriveUpload = GDriveUpload;
 
