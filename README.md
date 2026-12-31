@@ -1,7 +1,12 @@
 # Zotero Disk2Cloud
 
-A Zotero plugin that moves attachment files from your local Zotero storage to
-Google Drive and replaces them with public web links.
+This plugin was born because I am sharing many group libraries with students
+and the attachment limit of 300 MB is nowhere near my needs. I would love my
+university to provide paid upgraded storage. I would need the unlimited plan
+for $10/month since my library is > 6 GB. Until that happens, I decided to
+use GDrive to store my attachments. Hence this Zotero plugin that moves
+attachment files from your local Zotero storage to Google Drive and replaces
+them with public web links. 
 
 Select items in Zotero, right-click and choose
 **Upload Attachments to Google Drive…**. For every matching attachment file the plugin:
@@ -14,7 +19,8 @@ Select items in Zotero, right-click and choose
 
 If any step fails for a file, that original is left untouched.
 
-Compatible with Zotero 8, 9, 10 and 11.
+The plugin might be compatible with Zotero 8, 9, 10. But as a matter of fact, I
+only test the most recent version of Zotero, which is 11 as am am writing this.
 
 ## Features
 
@@ -60,6 +66,10 @@ and file types.
 
 ## Notes
 
+- You can specify the Google Drive folder wither by its name, relative to the root of
+  your Google Drive (e.g. Science/Bibliography/zotero, without initial and trailing slash)
+  or the machine-readable name that yoou get when you "right-click, share, copy link"
+  (e.g. https://drive.google.com/drive/folders/1CJdAuBpBjQgQr7f4Wva6762QJH97H2rZ?usp=sharing).
 - Default permission scope is `drive.file`: the plugin can only see files and folders it
   created itself. To upload into a folder you created yourself, tick
   *Full Drive access*, sign in again and enter that folder's URL or ID.
