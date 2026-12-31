@@ -4,9 +4,10 @@ This plugin was born because I am sharing many group libraries with students
 and the attachment limit of 300 MB is nowhere near my needs. I would love my
 university to provide paid upgraded storage. I would need the unlimited plan
 for $10/month since my library is > 6 GB. Until that happens, I decided to
-use GDrive to store my attachments. Hence this Zotero plugin that moves
+use Google Drive to store my attachments. Hence, this Zotero plugin moves
 attachment files from your local Zotero storage to Google Drive and replaces
-them with public web links. 
+them with public web links. Almost everybody has access to Google Drive, and
+its 15 GB of free storage should be enough up to your PhD dissertation.
 
 Select items in Zotero, right-click and choose
 **Upload Attachments to Google Drive…**. For every matching attachment file the plugin:
